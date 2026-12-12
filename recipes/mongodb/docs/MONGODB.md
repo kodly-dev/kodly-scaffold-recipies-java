@@ -17,23 +17,27 @@ Adds **Spring Data MongoDB** and **Mongock** migrations. Pick this **or** the `s
 
 The recipe uses Spring Boot 4's `spring.mongodb.uri` and `spring.mongodb.database`.
 They read the Kodly secret names `MONGO_URI` and `MONGO_DATABASE` respectively.
-Kodly resolves these secrets for the codebase when starting its server; no secret renaming
-or checked-in credentials are needed. `MONGO_DATABASE` selects the codebase database even
+Kodly resolves these secrets for the codebase in the Kodly sandbox, when it starts the server
+or runs checks; no secret renaming or checked-in credentials are needed. `MONGO_DATABASE` selects the codebase database even
 when the URI contains another database or uses `authSource=admin`.
 
 Outside Kodly, set both environment variables to use a remote database, or leave both
 unset for the local Compose defaults. Store credentials in your runtime secret manager,
 not source files. `BaseMongoEnvironmentTest` checks this configuration contract.
 
-New Kodly backends receive only these Mongo defaults:
+A new Kodly backend codebase with this recipe receives these four Mongo settings. A codebase
+without the mongodb recipe receives none of them, and Kodly makes no MongoDB database for it.
 
 | Secret | Purpose |
 | --- | --- |
-| `MONGO_DATABASE` | Normal application database |
-| `MONGO_DATABASE_TEST` | The normal name followed by `-test` |
-| `MONGO_URI` | Kodly's provisioned MongoDB connection |
+| `MONGO_DATABASE` | The codebase's main Kodly database |
+| `MONGO_DATABASE_TEST` | The codebase's test Kodly database, a separate database |
+| `MONGO_URI` | The connection to Kodly's sandbox MongoDB cluster |
 | `MONGO_URI_TEST` | The same connection, consumed only by the test profile |
 
+These are development databases for the Kodly sandbox. Kodly makes the main and the test
+database on the first sandbox run, and they count towards the organisation's database limit.
+A production deployment does not use them; it uses its own production database.
 Kodly grants the connection access to both databases. The explicit database property
 overrides the database embedded in the URI. Application startup uses the normal values;
 integration tests activate `test` and use the test values. The test configuration refuses
@@ -46,7 +50,9 @@ Recipes can be added after the Java codebase has been created. From its root, ru
 `kodly scaffold apply mongodb --dry-run`. Inspect the changes before running
 `kodly scaffold apply mongodb`. Review the resulting diff: applying a recipe merges its
 configuration and can replace matching files or settings. Preserve existing customizations.
-Configure the four Mongo secrets and run `./gradlew build` before accepting the changes.
+In Kodly, choose **Use Kodly database** in the codebase's Project secrets to add the four Mongo
+settings; Kodly shows that the settings are needed when the code reads them. Outside Kodly,
+configure the four variables yourself. Run `./gradlew build` before accepting the changes.
 
 ## Run MongoDB locally
 

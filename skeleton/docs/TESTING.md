@@ -21,8 +21,9 @@ sharing because inline mocking extends the bootstrap classpath; application JVMs
 keep their normal defaults.
 
 The MongoDB recipe uses `MONGO_URI_TEST` and `MONGO_DATABASE_TEST` from project secrets.
-Kodly provides the same URI as the normal connection with a separate `<database>-test`
-database. `src/test/resources/application-test.yml` selects those values; no Docker
+Kodly provides them only to a codebase with the MongoDB recipe: the same URI as the normal
+connection, and the codebase's test Kodly database, which is separate from its main database.
+Both are development databases for the Kodly sandbox. `src/test/resources/application-test.yml` selects those values; no Docker
 container or manual database setup is needed in Kodly. Missing or unsafe settings
 fail the checks. Outside Kodly, supply the same variables through your environment
 or CI secret manager. Never commit credentials.
