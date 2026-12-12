@@ -24,6 +24,18 @@ docker compose -f docker-compose.sql.yml up -d
 
 Credentials match `application.yml`: user/password `postgres` / `postgres`, database `template-base`.
 
+## In the Kodly sandbox
+
+Kodly fills the six settings `SQL_URL`, `SQL_USERNAME`, `SQL_PASSWORD`, `SQL_URL_TEST`,
+`SQL_USERNAME_TEST` and `SQL_PASSWORD_TEST` for a codebase with this recipe. They point to a main
+and a test Postgres database that Kodly makes for the codebase on its first run in the sandbox.
+These are development databases for the Kodly sandbox only. A production deployment uses its own
+database and its own values. You can also save your own values in project secrets instead.
+
+The URL uses the real host name of the database, `sslmode=verify-full` and
+`sslfactory=org.postgresql.ssl.DefaultJavaSSLFactory`. Keep these options: the sandbox network
+needs them, and the test guard accepts them.
+
 ## Tests
 
 Configure the application provider with `SQL_URL`, `SQL_USERNAME` and `SQL_PASSWORD`.
