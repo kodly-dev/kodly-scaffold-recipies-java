@@ -1,7 +1,7 @@
 {
   "name": "sql",
   "requiresSkeleton": ">=1.0.6",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "description": "Spring Data JPA with Flyway migrations (Postgres defaults, MySQL-ready), external providers, and isolated test databases",
   "includes": [
     "src/test/java/com/template/base/testsupport/SqlTestConfigurationTest.java",
