@@ -7,7 +7,7 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.CorsRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
-/** Only exact configured browser origins may send credentials. Same-origin apps need no setting. */
+/** Only exact configured browser origins may send credentials. Include public proxy origins. */
 @Configuration
 public class BaseWebConfig implements WebMvcConfigurer {
 

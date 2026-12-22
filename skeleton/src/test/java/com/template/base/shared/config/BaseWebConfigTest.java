@@ -3,6 +3,7 @@ package com.template.base.shared.config;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.options;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -15,6 +16,7 @@ import org.springframework.test.context.support.TestPropertySourceUtils;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.context.support.AnnotationConfigWebApplicationContext;
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
@@ -25,6 +27,11 @@ class BaseWebConfigTest {
   @EnableWebMvc
   @RestController
   static class Example {
+    @PostMapping("/sample")
+    String write() {
+      return "saved";
+    }
+
     @GetMapping("/sample")
     String sample() {
       return "ok";
@@ -57,11 +64,30 @@ class BaseWebConfigTest {
     try (var context = server("")) {
       MockMvc mvc = MockMvcBuilders.webAppContextSetup(context).build();
       mvc.perform(get("/sample")).andExpect(status().isOk());
+      mvc.perform(post("/sample").header("Origin", "http://localhost"))
+          .andExpect(status().isOk());
       mvc.perform(options("/sample")
               .header("Origin", "https://web.example.test")
               .header("Access-Control-Request-Method", "GET"))
           .andExpect(status().isForbidden())
           .andExpect(header().doesNotExist("Access-Control-Allow-Origin"));
+    }
+  }
+
+  @Test
+  void rewritingProxyNeedsAnExplicitOriginAndCannotGrantItWithRequestHeaders() throws Exception {
+    try (var context = server("https://public.example.test")) {
+      MockMvc mvc = MockMvcBuilders.webAppContextSetup(context).build();
+      mvc.perform(post("/sample")
+              .header("Origin", "https://public.example.test")
+              .header("X-Forwarded-Proto", "https")
+              .header("X-Forwarded-Host", "public.example.test"))
+          .andExpect(status().isOk());
+      mvc.perform(post("/sample")
+              .header("Origin", "https://foreign.example.test")
+              .header("X-Forwarded-Proto", "https")
+              .header("X-Forwarded-Host", "foreign.example.test"))
+          .andExpect(status().isForbidden());
     }
   }
 

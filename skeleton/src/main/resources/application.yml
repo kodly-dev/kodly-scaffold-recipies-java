@@ -12,6 +12,8 @@ spring:
     basename: messages
     encoding: UTF-8
 
+# For browser access set APP_WEB_ORIGINS to the exact trusted web origins on the API.
+# Include the public origin if a proxy changes the scheme or host. Use no preview URLs in production.
 server:
   port: 8080
   shutdown: graceful

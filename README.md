@@ -7,7 +7,9 @@ Community recipe monorepo for the Kodly deterministic scaffolder (`kodly scaffol
 Kodly sets `APP_WEB_ORIGINS` at preview startup from the web codebases connected to this API in the
 selected sandbox. For local development, browser tests or deployment, set it on the API to the
 exact trusted web origin or a comma-separated list, such as `http://localhost:5173`. Omit paths,
-trailing slashes, wildcards and credentials. Leave it empty for a same-origin app.
+trailing slashes, wildcards and credentials. For direct same-origin access leave it empty.
+If a proxy terminates TLS or rewrites the host, include the exact public web origin even when the
+browser uses a relative URL. The API does not infer trusted origins from forwarded headers.
 Keep CSRF protection for cookie sessions. When adding Spring Security, enable its MVC CORS
 integration to reuse this configuration before authentication.
 
