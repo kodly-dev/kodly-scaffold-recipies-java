@@ -20,6 +20,7 @@ public class BaseTestInfrastructure implements ImportSelector {
   public static void main(String[] args) {
     SpringApplication server = new SpringApplication(BaseApplication.class);
     server.setAdditionalProfiles("test");
+    // Standalone startup has no merged Spring test configuration.
     server.addInitializers(context -> new TestIsolation().customizeContext(context, null));
     server.run(args);
   }

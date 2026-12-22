@@ -65,7 +65,7 @@ docker compose -f docker-compose.mongodb.yml up -d
 
 For an API used by HTTP clients or a browser, run the skeleton’s `bootTestRun` command
 from the API directory as described in `docs/TESTING.md`. Supply both `MONGO_URI_TEST`
-and `MONGO_DATABASE_TEST`. Keep the normal settings available for comparison.
+and `MONGO_DATABASE_TEST`. Compare against the normal database name from application configuration. Never fetch production credentials to run tests.
 A shared cluster is fine with a separate database. Case-only differences are unsafe.
 Use test credentials limited to that database where possible. Do not use a normal
 `bootRun` process with only a profile flag. Older projects without the test launcher

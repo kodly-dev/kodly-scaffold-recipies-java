@@ -31,7 +31,7 @@ tasks.withType(Test).configureEach {
     jvmArgs '-Xshare:off'
 }
 
-// A real acceptance server must not discover test components, fixture resources or mock services.
+// Include each recipe’s isolation configuration and its helpers here. Keep test components, fixture resources and mock services out.
 sourceSets {
     acceptanceServer {
         java {

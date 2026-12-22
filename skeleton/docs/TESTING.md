@@ -21,12 +21,12 @@ sh gradlew bootTestRun --args="--server.address=127.0.0.1 --server.port=${API_PO
 
 This launches the app with its test provider configuration and excludes developer test doubles.
 Installed recipes validate provider isolation before application beans start. The command
-starts the service without running any tests. Keep normal provider settings
-intact so the isolation checks can compare them. Activating a test profile on ordinary
+starts the service without running any tests. Use a writable disposable checkout for read-only inputs.
+Keep the normal database identity available without fetching production credentials. Activating a test profile on ordinary
 `bootRun` alone cannot load the test resources or these safeguards.
 
-Start the web app in its own directory with its API URL pointing to this process. Wait
-for this launch to succeed and check readiness before creating any fixtures. If a port
+Run each long-lived service in the background or its own terminal. Start the web app in its own
+directory with its API URL pointing to this process. Use a bounded readiness check before creating fixtures. If a port
 is occupied or isolation fails, stop. Never attach to an arbitrary process. Share these
 services across real HTTP and browser checks, remove only fixtures created by this run,
 and stop the services on exit.
