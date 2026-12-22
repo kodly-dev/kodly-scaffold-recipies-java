@@ -29,7 +29,8 @@ public class BaseWebConfig implements WebMvcConfigurer {
     try {
       URI uri = URI.create(value);
       if (("https".equalsIgnoreCase(uri.getScheme()) || "http".equalsIgnoreCase(uri.getScheme()))
-          && uri.getHost() != null && uri.getRawUserInfo() == null && uri.getRawPath().isEmpty()
+          && uri.getHost() != null && uri.getRawUserInfo() == null && uri.getRawPath()
+              .isEmpty()
           && uri.getRawQuery() == null && uri.getRawFragment() == null
           && uri.getPort() != 0 && uri.getPort() <= 65535 && !value.endsWith(":")) {
         int defaultPort = "https".equalsIgnoreCase(uri.getScheme()) ? 443 : 80;

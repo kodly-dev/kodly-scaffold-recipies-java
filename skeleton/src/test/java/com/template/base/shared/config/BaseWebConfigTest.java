@@ -41,11 +41,12 @@ class BaseWebConfigTest {
   @Test
   void onlyListedOriginsCanPreflightAndReadCredentialedResponses() throws Exception {
     try (var context = server("https://web.example.test:443, http://localhost:4211")) {
-      MockMvc mvc = MockMvcBuilders.webAppContextSetup(context).build();
+      MockMvc mvc = MockMvcBuilders.webAppContextSetup(context)
+          .build();
       mvc.perform(options("/sample")
-              .header("Origin", "http://localhost:4211")
-              .header("Access-Control-Request-Method", "GET")
-              .header("Access-Control-Request-Headers", "X-CSRF-Token"))
+          .header("Origin", "http://localhost:4211")
+          .header("Access-Control-Request-Method", "GET")
+          .header("Access-Control-Request-Headers", "X-CSRF-Token"))
           .andExpect(status().isOk())
           .andExpect(header().string("Access-Control-Allow-Origin", "http://localhost:4211"))
           .andExpect(header().string("Access-Control-Allow-Credentials", "true"));
@@ -62,13 +63,15 @@ class BaseWebConfigTest {
   @Test
   void emptyConfigurationStillAllowsSameOrigin() throws Exception {
     try (var context = server("")) {
-      MockMvc mvc = MockMvcBuilders.webAppContextSetup(context).build();
-      mvc.perform(get("/sample")).andExpect(status().isOk());
+      MockMvc mvc = MockMvcBuilders.webAppContextSetup(context)
+          .build();
+      mvc.perform(get("/sample"))
+          .andExpect(status().isOk());
       mvc.perform(post("/sample").header("Origin", "http://localhost"))
           .andExpect(status().isOk());
       mvc.perform(options("/sample")
-              .header("Origin", "https://web.example.test")
-              .header("Access-Control-Request-Method", "GET"))
+          .header("Origin", "https://web.example.test")
+          .header("Access-Control-Request-Method", "GET"))
           .andExpect(status().isForbidden())
           .andExpect(header().doesNotExist("Access-Control-Allow-Origin"));
     }
@@ -77,16 +80,17 @@ class BaseWebConfigTest {
   @Test
   void rewritingProxyNeedsAnExplicitOriginAndCannotGrantItWithRequestHeaders() throws Exception {
     try (var context = server("https://public.example.test")) {
-      MockMvc mvc = MockMvcBuilders.webAppContextSetup(context).build();
+      MockMvc mvc = MockMvcBuilders.webAppContextSetup(context)
+          .build();
       mvc.perform(post("/sample")
-              .header("Origin", "https://public.example.test")
-              .header("X-Forwarded-Proto", "https")
-              .header("X-Forwarded-Host", "public.example.test"))
+          .header("Origin", "https://public.example.test")
+          .header("X-Forwarded-Proto", "https")
+          .header("X-Forwarded-Host", "public.example.test"))
           .andExpect(status().isOk());
       mvc.perform(post("/sample")
-              .header("Origin", "https://foreign.example.test")
-              .header("X-Forwarded-Proto", "https")
-              .header("X-Forwarded-Host", "foreign.example.test"))
+          .header("Origin", "https://foreign.example.test")
+          .header("X-Forwarded-Proto", "https")
+          .header("X-Forwarded-Host", "foreign.example.test"))
           .andExpect(status().isForbidden());
     }
   }
