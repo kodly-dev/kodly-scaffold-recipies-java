@@ -30,3 +30,34 @@ tasks.withType(Test).configureEach {
     // Disable class-data sharing only for test workers; application JVMs keep their defaults.
     jvmArgs '-Xshare:off'
 }
+
+// A real acceptance server must not discover test components, fixture resources or mock services.
+sourceSets {
+    acceptanceServer {
+        java {
+            srcDir 'src/test/java'
+            include '**/BaseTestInfrastructure.java', '**/BaseTestEnvironment.java'
+            include '**/testsupport/MongoTestConfiguration.java', '**/testsupport/SqlTestConfiguration.java',
+                '**/testsupport/SqlJdbcIdentity.java', '**/testsupport/RedisTestConfiguration.java'
+        }
+        resources {
+            srcDir 'src/test/resources'
+            include 'application-test.yml'
+        }
+        compileClasspath += sourceSets.main.output
+        runtimeClasspath += sourceSets.main.output
+    }
+}
+
+configurations.acceptanceServerImplementation.extendsFrom(configurations.implementation)
+configurations.acceptanceServerRuntimeOnly.extendsFrom(configurations.runtimeOnly)
+
+dependencies {
+    acceptanceServerImplementation 'org.springframework:spring-test'
+    acceptanceServerImplementation 'org.springframework.boot:spring-boot-test'
+}
+
+tasks.named('bootTestRun') {
+    mainClass = 'com.template.base.BaseTestInfrastructure'
+    classpath = sourceSets.acceptanceServer.runtimeClasspath
+}

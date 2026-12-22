@@ -2,6 +2,7 @@ package com.template.base;
 
 import java.lang.reflect.InvocationTargetException;
 import java.util.List;
+import org.springframework.boot.SpringApplication;
 import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.context.annotation.ImportSelector;
 import org.springframework.core.env.Environment;
@@ -14,6 +15,14 @@ import org.springframework.util.ClassUtils;
 
 /** Installs only the test infrastructure belonging to recipes present in this application. */
 public class BaseTestInfrastructure implements ImportSelector {
+
+  /** Starts the real API with isolated providers for external HTTP and browser checks. */
+  public static void main(String[] args) {
+    SpringApplication server = new SpringApplication(BaseApplication.class);
+    server.setAdditionalProfiles("test");
+    server.addInitializers(context -> new TestIsolation().customizeContext(context, null));
+    server.run(args);
+  }
 
   /** Enables isolation for every Spring test, including tests without the base class. */
   public static class Factory implements ContextCustomizerFactory {
