@@ -39,6 +39,7 @@
     "src/test/java/com/template/base/BaseTestInfrastructure.java",
     "src/test/java/com/template/base/BaseTestEnvironment.java",
     "src/test/java/com/template/base/BaseTestEnvironmentTest.java",
+    "src/test/java/com/template/base/shared/config/BaseWebConfigTest.java",
     "src/test/java/com/template/base/greeting/GreetingContractTest.java",
     "gradle/quality.gradle",
     "gradle/testing.gradle",
