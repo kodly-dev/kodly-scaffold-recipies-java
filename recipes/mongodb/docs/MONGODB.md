@@ -61,6 +61,16 @@ docker compose -f docker-compose.mongodb.yml up -d
 ./gradlew bootRun
 ```
 
+## End-to-end checks
+
+For an API used by HTTP clients or a browser, run the skeleton’s `bootTestRun` command
+from the API directory as described in `docs/TESTING.md`. Supply both `MONGO_URI_TEST`
+and `MONGO_DATABASE_TEST`. Compare against the normal database name from application configuration. Never fetch production credentials to run tests.
+A shared cluster is fine with a separate database. Case-only differences are unsafe.
+Use test credentials limited to that database where possible. Do not use a normal
+`bootRun` process with only a profile flag. Older projects without the test launcher
+need the matching skeleton changes first.
+
 ## Tests
 
 `./gradlew build` runs compilation, quality checks, unit tests and integration tests.

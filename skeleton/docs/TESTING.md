@@ -10,6 +10,29 @@ this repository; the command is the same locally, in CI and in Kodly.
 - `sh gradlew checkDuplicates` uses PMD CPD for identical Java blocks of at least 50 tokens.
 - `sh gradlew integrationTest` runs full application/database tests using the `test` profile.
 
+## Run the API for end-to-end checks
+
+Start the real server from this API directory with the recipe test settings supplied.
+Set `API_PORT` to a free port and `APP_WEB_ORIGINS` to the exact web origin for browser checks.
+
+```sh
+sh gradlew bootTestRun --args="--server.address=127.0.0.1 --server.port=${API_PORT:?choose a free port}"
+```
+
+This launches the app with its test provider configuration and excludes developer test doubles.
+Installed recipes validate provider isolation before application beans start. The command
+starts the service without running any tests. Use a writable disposable checkout for read-only inputs.
+Keep the normal database identity available without fetching production credentials. Activating a test profile on ordinary
+`bootRun` alone cannot load the test resources or these safeguards.
+
+Run each long-lived service in the background or its own terminal. Start the web app in its own
+directory with its API URL pointing to this process. Use a bounded readiness check before creating fixtures. If a port
+is occupied or isolation fails, stop. Never attach to an arbitrary process. Share these
+services across real HTTP and browser checks, remove only fixtures created by this run,
+and stop the services on exit.
+
+## Developer checks
+
 Add feature tests under `src/test/java`. Keep tool versions, rules and any new test
 framework dependencies in the build. Do not import a checker or test suite from a
 Kodly scratch directory. Optional recipe integrations supply their own tests.

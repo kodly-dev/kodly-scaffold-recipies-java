@@ -26,7 +26,7 @@ for (const recipes of [['mongodb'], ['mongodb', 'sql', 'redis-cache']]) {
       }
       // Unit tests, Checkstyle (including copied recipe tests), Spotless and CPD all run.
       // Live-provider integration already has a separate CI step with disposable services.
-      const args = ['gradlew', 'build', '-x', 'integrationTest', '--no-daemon', '--no-watch-fs',
+      const args = ['gradlew', 'build', 'acceptanceServerClasses', '-x', 'integrationTest', '--no-daemon', '--no-watch-fs',
         '--max-workers=2', '--continue'];
       const result = spawnSync('sh', args, { cwd: root, encoding: 'utf8',
         env: { ...process.env, CI: 'true' }, timeout: 540_000, maxBuffer: 8 * 1024 * 1024 });
@@ -42,7 +42,21 @@ for (const recipes of [['mongodb'], ['mongodb', 'sql', 'redis-cache']]) {
       }
       assert.equal(result.error, undefined, output);
       assert.equal(result.status, 0, output);
-      for (const task of ['checkstyleMain', 'checkstyleTest', 'spotlessCheck', 'checkDuplicates', 'test'])
+      for (const task of ['checkstyleMain', 'checkstyleTest', 'spotlessCheck', 'checkDuplicates', 'test', 'compileAcceptanceServerJava'])
         assert.ok(output.includes(`> Task :${task}`), `Missing generated-project check: ${task}`);
+      if (name === 'mongodb') {
+        // Exercise the real generated entry point. An unsafe target must fail before opening a port.
+        const uri = 'mongodb://127.0.0.1:1/primary';
+        const launch = spawnSync('sh', ['gradlew', 'bootTestRun', '--no-daemon', '--no-watch-fs',
+          '--args=--server.port=0', '--max-workers=2'], {
+          cwd: root, encoding: 'utf8', timeout: 150_000,
+          env: { ...process.env, MONGO_URI: uri, MONGO_URI_TEST: uri, MONGO_DATABASE: 'primary',
+            MONGO_DATABASE_TEST: 'PRIMARY', SPRING_MONGODB_URI: uri, SPRING_MONGODB_DATABASE: 'primary' },
+        });
+        assert.equal(launch.error, undefined);
+        assert.notEqual(launch.status, 0);
+        assert.match(launch.stdout + launch.stderr, /MONGO_DATABASE_TEST must select a separate database/);
+        assert.doesNotMatch(launch.stdout + launch.stderr, /Tomcat started on port/);
+      }
     });
 }

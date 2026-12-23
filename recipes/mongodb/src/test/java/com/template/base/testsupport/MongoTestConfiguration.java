@@ -26,8 +26,8 @@ public class MongoTestConfiguration {
     if (!StringUtils.hasText(normal)) {
       normal = "template-base";
     }
-    if (!StringUtils.hasText(testDatabase) || testDatabase.equals(normal)
-        || testDatabase.equals(uriDatabase(application))) {
+    if (!StringUtils.hasText(testDatabase) || testDatabase.equalsIgnoreCase(normal)
+        || testDatabase.equalsIgnoreCase(uriDatabase(application))) {
       throw new IllegalStateException(
           "MONGO_DATABASE_TEST must select a separate database "
               + "from the application MongoDB configuration.");
