@@ -1,6 +1,6 @@
 {
   "name": "skeleton",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "description": "Spring Boot 4.1 production web skeleton with vertical-slice layout, Problem Details, i18n, validation, Actuator, OpenAPI, and tracing",
   "includes": [
     ".kodly/skeleton.json",
