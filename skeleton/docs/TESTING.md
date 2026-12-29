@@ -93,3 +93,9 @@ skeleton version. Do not change the version marker without upgrading and verifyi
 the test infrastructure. Use a CLI release that enforces recipe compatibility.
 
 SQL and Redis tests may retain the same database name or number on separate servers. Their shared host policy normalizes known local/IP aliases and checks resolved addresses when the databases and ports match. Unresolvable hosts cannot demonstrate separation; use resolvable provider hosts or distinct databases. MySQL case-only name differences are not proof of isolation. Use test credentials that cannot access application databases. Spring dynamic test properties are followed by a final isolation pass before application beans are created.
+
+## Library list
+
+The build writes the exact library versions of the application to `gradle.lockfile`. Commit this file with each
+dependency change, because the security scan reads it. `./gradlew listLibraries` writes it without a full build.
+Gradle does not enforce the file, so it never holds back an update.

@@ -24,7 +24,7 @@ integration to reuse this configuration before authentication.
 
 ## Base skeleton (`skeleton@1.0.5`)
 
-- **Spring Boot** 4.1.1
+- **Spring Boot** 4.1.4
 - **Java** 27 (via [jenv](https://github.com/jenv/jenv))
 - **Gradle** 9.8.2, pinned by the included wrapper with the official distribution checksum.
 - **Starters** web, validation, actuator; plus springdoc OpenAPI and Micrometer Tracing (Brave)

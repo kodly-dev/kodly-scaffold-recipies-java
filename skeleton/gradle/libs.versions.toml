@@ -2,7 +2,7 @@
 # Common platform versions only — recipe-specific pins live in each recipe.
 
 [versions]
-springBoot = "4.1.1"
+springBoot = "4.1.4"
 springDependencyManagement = "1.1.7"
 spotless = "8.10.4"
 

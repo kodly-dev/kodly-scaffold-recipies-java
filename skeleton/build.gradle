@@ -7,6 +7,7 @@ plugins {
 
 apply from: 'gradle/quality.gradle'
 apply from: 'gradle/testing.gradle'
+apply from: 'gradle/libraries.gradle'
 
 group = 'com.template.base'
 version = '0.0.1-SNAPSHOT'
