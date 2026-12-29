@@ -115,3 +115,8 @@ mongock:
 ```
 
 Or `@SpringBootTest(properties = "mongock.enabled=false")` when the context should not talk to Mongo.
+
+## Fixed versions of Mongock libraries
+
+The recipe declares `guava` and `plexus-utils` only because Mongock 5.5.1 asks for older versions with known
+vulnerabilities. Remove these two lines when a later Mongock version asks for the fixed versions.

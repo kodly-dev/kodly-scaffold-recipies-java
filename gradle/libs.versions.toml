@@ -3,7 +3,7 @@
 # Recipe-only versions (e.g. Mongock) stay in that recipe's build.gradle / manifest.
 
 [versions]
-springBoot = "4.1.1"
+springBoot = "4.1.4"
 springDependencyManagement = "1.1.7"
 spotless = "8.10.4"
 

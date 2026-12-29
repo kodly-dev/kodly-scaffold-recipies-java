@@ -22,6 +22,9 @@ dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-data-mongodb'
     implementation 'io.mongock:mongock-standalone'
     implementation 'io.mongock:mongodb-sync-v4-driver'
+    // Mongock 5.5.1 asks for older versions with known vulnerabilities.
+    runtimeOnly 'com.google.guava:guava:33.7.2-jre'
+    runtimeOnly 'org.codehaus.plexus:plexus-utils:3.6.1'
     testImplementation project(':core-skeleton')
     testImplementation files(rootProject.project(':core-skeleton').sourceSets.test.output)
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
